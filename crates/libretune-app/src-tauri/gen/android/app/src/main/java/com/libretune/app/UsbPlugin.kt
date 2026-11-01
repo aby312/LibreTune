@@ -30,6 +30,7 @@ class OpenArgs {
     var deviceName: String = ""
     var baud: Int = 115200
     var delayAfterOpenMs: Long = 1000
+    var dtr: Boolean = true
 }
 
 @InvokeArg
@@ -102,11 +103,15 @@ class UsbPlugin(private val activity: Activity) : Plugin(activity) {
             val p = driver.ports[0]
             p.open(conn)
             p.setParameters(args.baud, 8, UsbSerialPort.STOPBITS_1, UsbSerialPort.PARITY_NONE)
-            // Opening asserts DTR, which resets an Arduino Mega: wait it out.
-            Thread.sleep(args.delayAfterOpenMs)
+            // Opening can assert DTR, which resets an Arduino Mega. With dtr=false
+            // (use this with the engine running) drop DTR/RTS at once and skip
+            // the reset wait; whether the board still resets is what the probe shows.
+            if (args.dtr) Thread.sleep(args.delayAfterOpenMs)
+            else try { p.setDTR(false); p.setRTS(false) } catch (_: Exception) {}
+            val lines = try { p.controlLines.toString() } catch (_: Exception) { "?" }
             try { p.purgeHwBuffers(true, true) } catch (_: Exception) {}
             port = p
-            invoke.resolve(JSObject().put("driver", driver.javaClass.simpleName))
+            invoke.resolve(JSObject().put("driver", driver.javaClass.simpleName).put("controlLines", lines))
         } catch (e: Exception) {
             invoke.reject("open failed: ${e.message}")
         }

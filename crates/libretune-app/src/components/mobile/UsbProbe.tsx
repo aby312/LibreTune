@@ -84,6 +84,7 @@ export default function UsbProbe() {
             <button disabled={!first} onClick={() => run("permission", () => invoke("usb_request_permission", { deviceName: first.deviceName }))}>Permission</button>
             <input type="number" value={baud} onChange={(e) => setBaud(Number(e.target.value))} style={{ width: 90 }} />
             <button disabled={!first} onClick={() => run("open", () => invoke("usb_open", { deviceName: first.deviceName, baud, delayAfterOpenMs: 1500 }))}>Open</button>
+            <button disabled={!first} title="Drops DTR/RTS right after open; for a running engine" onClick={() => run("open (no DTR)", () => invoke("usb_open", { deviceName: first.deviceName, baud, delayAfterOpenMs: 0, dtr: false }))}>Open no-DTR</button>
             <button onClick={() => run("Q signature", async () => ((await invoke("usb_query", { command: "Q", count: 1 })) as { reply: string }).reply)}>Q</button>
             <button onClick={() => run("S version", async () => ((await invoke("usb_query", { command: "S", count: 1 })) as { reply: string }).reply)}>S</button>
             <button onClick={() => run("bench", bench)}>Bench</button>

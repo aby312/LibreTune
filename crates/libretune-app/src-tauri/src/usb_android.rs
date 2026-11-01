@@ -54,11 +54,17 @@ pub async fn usb_open(
     device_name: String,
     baud: u32,
     delay_after_open_ms: u64,
+    dtr: Option<bool>,
 ) -> Result<Value, String> {
     call(
         &h,
         "open",
-        json!({ "deviceName": device_name, "baud": baud, "delayAfterOpenMs": delay_after_open_ms }),
+        json!({
+            "deviceName": device_name,
+            "baud": baud,
+            "delayAfterOpenMs": delay_after_open_ms,
+            "dtr": dtr.unwrap_or(true),
+        }),
     )
 }
 
