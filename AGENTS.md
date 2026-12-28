@@ -1,5 +1,8 @@
 # LibreTune - Implementation Guide for AI Agents
 
+## Git workflow for the aby312 fork
+Commit incrementally on a feature branch. Ordinary pushes to `github.com/aby312/LibreTune` (including `main`) need no approval. Verify the push destination. Never push to `upstream` or `RallyPat/LibreTune`. Other remotes still require explicit approval. Merge, force-push and deletion permissions are unchanged.
+
 ## Project Overview
 LibreTune is a modern, open-source ECU tuning software for Speeduino, epicEFI, and compatible aftermarket ECUs.
 It's built with Rust core + Tauri desktop app + React frontend.
@@ -235,7 +238,7 @@ async fn command_name(param: Type) -> Result<ReturnType, String> {
 4. **Performance**: Use useMemo for expensive computations, debounce user input
 5. **Keyboard Navigation**: Follow standard ECU tuning hotkey patterns
 6. **Legal Distinction**: All code must be original, never copied from proprietary software
-7. **Git Workflow**: Commit changes but **NEVER push to remote** unless explicitly instructed by the user
+7. **Git Workflow**: Follow the fork and upstream restrictions at the top of this file.
 
 ## ECU Tuning Software Reference Analysis
 Based on analysis of common ECU tuning software patterns:
